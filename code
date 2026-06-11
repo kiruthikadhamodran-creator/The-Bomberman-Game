@@ -1,0 +1,51 @@
+
+def explode(grid):
+    r = len(grid)
+    c = len(grid[0])
+
+    result = [['O'] * c for _ in range(r)]
+
+    for i in range(r):
+        for j in range(c):
+            if grid[i][j] == 'O':
+                result[i][j] = '.'
+
+                if i > 0:
+                    result[i - 1][j] = '.'
+                if i < r - 1:
+                    result[i + 1][j] = '.'
+                if j > 0:
+                    result[i][j - 1] = '.'
+                if j < c - 1:
+                    result[i][j + 1] = '.'
+
+    return [''.join(row) for row in result]
+
+
+def bomberMan(n, grid):
+    if n == 1:
+        return grid
+
+    r = len(grid)
+    c = len(grid[0])
+
+    if n % 2 == 0:
+        return ['O' * c for _ in range(r)]
+
+    first = explode(grid)
+
+    if n % 4 == 3:
+        return first
+
+    second = explode(first)
+    return second
+
+
+r, c, n = map(int, input().split())
+grid = [input().strip() for _ in range(r)]
+
+result = bomberMan(n, grid)
+
+for row in result:
+    print(row)
+    
